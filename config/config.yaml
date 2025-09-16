@@ -1,0 +1,15 @@
+
+api:
+  base_url: "https://httpbin.org"
+  timeout: 30
+  retries: 2
+
+messaging:
+  kafka:
+    bootstrap_servers: ["localhost:9092"]
+    topic: "test-topic"
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"

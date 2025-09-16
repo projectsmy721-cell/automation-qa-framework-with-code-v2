@@ -1,0 +1,1 @@
+"""Automation QA Framework package (v2)"""
