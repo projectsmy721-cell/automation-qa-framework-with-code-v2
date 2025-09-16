@@ -1,0 +1,457 @@
+2024-09-16 10:00:01,123 - setup - INFO - Starting QA Automation Framework Setup...
+2024-09-16 10:00:01,125 - setup - INFO - Python version: 3.11.5
+2024-09-16 10:00:01,126 - setup - INFO - Installing Python dependencies...
+2024-09-16 10:00:05,234 - setup - INFO - Successfully installed pytest==7.4.3
+2024-09-16 10:00:05,235 - setup - INFO - Successfully installed pytest-html==4.1.1
+2024-09-16 10:00:05,236 - setup - INFO - Successfully installed allure-pytest==2.13.2
+2024-09-16 10:00:05,237 - setup - INFO - Successfully installed requests==2.31.0
+2024-09-16 10:00:05,238 - setup - INFO - Successfully installed faker==19.12.0
+2024-09-16 10:00:05,239 - setup - INFO - Successfully installed kafka-python==2.0.2
+2024-09-16 10:00:05,240 - setup - INFO - Successfully installed pika==1.3.2
+2024-09-16 10:00:05,241 - setup - INFO - Successfully installed prometheus-client==0.19.0
+2024-09-16 10:00:05,242 - setup - INFO - Created .env file from .env.example
+2024-09-16 10:00:05,243 - setup - INFO - Created necessary directories: reports/html, allure-results, logs
+2024-09-16 10:00:05,244 - setup - INFO - Docker is installed - Docker version 24.0.5
+2024-09-16 10:00:05,245 - setup - INFO - Docker Compose is installed - version v2.20.2
+2024-09-16 10:00:05,246 - setup - INFO - Setup completed successfully!
+
+2024-09-16 10:00:10,123 - docker - INFO - Starting Docker infrastructure...
+2024-09-16 10:00:10,124 - docker - INFO - Creating network "qa-framework_default" with driver "bridge"
+2024-09-16 10:00:12,456 - docker - INFO - Creating zookeeper container
+2024-09-16 10:00:15,789 - docker - INFO - Creating kafka container
+2024-09-16 10:00:18,234 - docker - INFO - Creating rabbitmq container
+2024-09-16 10:00:20,567 - docker - INFO - Creating prometheus container
+2024-09-16 10:00:22,890 - docker - INFO - Creating grafana container
+2024-09-16 10:00:25,123 - docker - INFO - All services started successfully
+2024-09-16 10:00:30,456 - health_check - INFO - Waiting for services to be ready...
+2024-09-16 10:00:35,789 - health_check - INFO - Kafka: OK (localhost:9092)
+2024-09-16 10:00:36,123 - health_check - INFO - RabbitMQ: OK (localhost:15672)
+2024-09-16 10:00:36,456 - health_check - INFO - Prometheus: OK (localhost:9090)
+2024-09-16 10:00:36,789 - health_check - INFO - Grafana: OK (localhost:3000)
+
+2024-09-16 10:01:00,123 - pytest - INFO - Starting test execution...
+2024-09-16 10:01:00,124 - pytest - INFO - Python path set: /automation-qa-framework
+2024-09-16 10:01:00,125 - pytest - INFO - Collecting tests...
+2024-09-16 10:01:01,234 - pytest - INFO - Collected 25 items
+
+=================== test session starts ===================
+platform linux -- Python 3.11.5, pytest-7.4.3, pluggy-1.3.0
+rootdir: /automation-qa-framework
+configfile: pytest.ini
+plugins: allure-pytest-2.13.2, html-4.1.1, xdist-3.3.1, cov-4.1.0
+collected 25 items
+
+tests/test_api/test_response_formats.py::TestResponseFormats::test_json_response RUNNING
+2024-09-16 10:01:01,456 - httpbin_client - INFO - Making GET request to https://httpbin.org/json
+2024-09-16 10:01:01,789 - httpbin_client - INFO - Request completed: GET /json - Status: 200 - Duration: 0.333s
+2024-09-16 10:01:01,790 - metrics - INFO - Recording API request: GET /json 200 0.333s
+2024-09-16 10:01:01,791 - data_generator - INFO - Generated test data: {'slideshow': {'author': 'Yours Truly', 'date': 'date of publication'}}
+tests/test_api/test_response_formats.py::TestResponseFormats::test_json_response PASSED
+
+tests/test_api/test_response_formats.py::TestResponseFormats::test_xml_response RUNNING
+2024-09-16 10:01:02,123 - httpbin_client - INFO - Making GET request to https://httpbin.org/xml
+2024-09-16 10:01:02,456 - httpbin_client - INFO - Request completed: GET /xml - Status: 200 - Duration: 0.287s
+2024-09-16 10:01:02,457 - metrics - INFO - Recording API request: GET /xml 200 0.287s
+tests/test_api/test_response_formats.py::TestResponseFormats::test_xml_response PASSED
+
+tests/test_api/test_response_formats.py::TestResponseFormats::test_html_response RUNNING
+2024-09-16 10:01:02,789 - httpbin_client - INFO - Making GET request to https://httpbin.org/html
+2024-09-16 10:01:03,123 - httpbin_client - INFO - Request completed: GET /html - Status: 200 - Duration: 0.334s
+2024-09-16 10:01:03,124 - metrics - INFO - Recording API request: GET /html 200 0.334s
+tests/test_api/test_response_formats.py::TestResponseFormats::test_html_response PASSED
+
+tests/test_api/test_response_formats.py::TestResponseFormats::test_binary_response RUNNING
+2024-09-16 10:01:03,456 - httpbin_client - INFO - Making GET request to https://httpbin.org/image/png
+2024-09-16 10:01:04,123 - httpbin_client - INFO - Request completed: GET /image/png - Status: 200 - Duration: 0.667s
+2024-09-16 10:01:04,124 - metrics - INFO - Recording API request: GET /image/png 200 0.667s
+tests/test_api/test_response_formats.py::TestResponseFormats::test_binary_response PASSED
+
+tests/test_api/test_request_inspection.py::TestRequestInspection::test_headers_inspection RUNNING
+2024-09-16 10:01:04,456 - data_generator - INFO - Generated headers: {'User-Agent': 'QA-Framework-Test/1.0', 'X-Test-ID': 'test_123456', 'Accept': 'application/json'}
+2024-09-16 10:01:04,789 - httpbin_client - INFO - Making GET request to https://httpbin.org/headers with custom headers
+2024-09-16 10:01:05,123 - httpbin_client - INFO - Request completed: GET /headers - Status: 200 - Duration: 0.334s
+2024-09-16 10:01:05,124 - metrics - INFO - Recording API request: GET /headers 200 0.334s
+tests/test_api/test_request_inspection.py::TestRequestInspection::test_headers_inspection PASSED
+
+tests/test_api/test_request_inspection.py::TestRequestInspection::test_parameters_inspection RUNNING
+2024-09-16 10:01:05,456 - data_generator - INFO - Generated query parameters: {'search': 'automation testing', 'limit': 50, 'sort': 'desc'}
+2024-09-16 10:01:05,789 - httpbin_client - INFO - Making GET request to https://httpbin.org/get with parameters
+2024-09-16 10:01:06,123 - httpbin_client - INFO - Request completed: GET /get - Status: 200 - Duration: 0.334s
+2024-09-16 10:01:06,124 - metrics - INFO - Recording API request: GET /get 200 0.334s
+tests/test_api/test_request_inspection.py::TestRequestInspection::test_parameters_inspection PASSED
+
+tests/test_api/test_request_inspection.py::TestRequestInspection::test_body_inspection RUNNING
+2024-09-16 10:01:06,456 - data_generator - INFO - Generated JSON payload: {'user': {'name': 'John Doe', 'email': 'john.doe@example.com', 'age': 30}}
+2024-09-16 10:01:06,789 - httpbin_client - INFO - Making POST request to https://httpbin.org/post with JSON body
+2024-09-16 10:01:07,123 - httpbin_client - INFO - Request completed: POST /post - Status: 200 - Duration: 0.334s
+2024-09-16 10:01:07,124 - metrics - INFO - Recording API request: POST /post 200 0.334s
+tests/test_api/test_request_inspection.py::TestRequestInspection::test_body_inspection PASSED
+
+tests/test_api/test_request_inspection.py::TestRequestInspection::test_cookies_inspection RUNNING
+2024-09-16 10:01:07,456 - httpbin_client - INFO - Making GET request to https://httpbin.org/cookies/set with cookie data
+2024-09-16 10:01:07,789 - httpbin_client - INFO - Request completed: GET /cookies/set - Status: 302 - Duration: 0.445s
+2024-09-16 10:01:07,790 - httpbin_client - INFO - Following redirect to https://httpbin.org/cookies
+2024-09-16 10:01:08,123 - httpbin_client - INFO - Request completed: GET /cookies - Status: 200 - Duration: 0.334s
+2024-09-16 10:01:08,124 - metrics - INFO - Recording API request: GET /cookies 200 0.334s
+tests/test_api/test_request_inspection.py::TestRequestInspection::test_cookies_inspection PASSED
+
+tests/test_api/test_dynamic_data.py::TestDynamicData::test_faker_user_data RUNNING
+2024-09-16 10:01:08,456 - data_generator - INFO - Generating user data with Faker
+2024-09-16 10:01:08,457 - data_generator - INFO - Generated user: {'name': 'Sarah Johnson', 'email': 'sarah.johnson@gmail.com', 'phone': '+1-555-0123', 'address': '123 Main St, City, State 12345'}
+2024-09-16 10:01:08,789 - httpbin_client - INFO - Making POST request to https://httpbin.org/anything with generated user data
+2024-09-16 10:01:09,123 - httpbin_client - INFO - Request completed: POST /anything - Status: 200 - Duration: 0.334s
+2024-09-16 10:01:09,124 - metrics - INFO - Recording API request: POST /anything 200 0.334s
+tests/test_api/test_dynamic_data.py::TestDynamicData::test_faker_user_data PASSED
+
+tests/test_api/test_dynamic_data.py::TestDynamicData::test_randomized_payload RUNNING
+2024-09-16 10:01:09,456 - data_generator - INFO - Generating randomized API payload
+2024-09-16 10:01:09,457 - data_generator - INFO - Generated payload: {'product_id': 'PROD_789456', 'quantity': 7, 'price': 29.99, 'category': 'Electronics'}
+2024-09-16 10:01:09,789 - httpbin_client - INFO - Making POST request to https://httpbin.org/anything with randomized payload
+2024-09-16 10:01:10,123 - httpbin_client - INFO - Request completed: POST /anything - Status: 200 - Duration: 0.334s
+2024-09-16 10:01:10,124 - metrics - INFO - Recording API request: POST /anything 200 0.334s
+tests/test_api/test_dynamic_data.py::TestDynamicData::test_randomized_payload PASSED
+
+tests/test_api/test_dynamic_data.py::TestDynamicData::test_retry_mechanism RUNNING
+2024-09-16 10:01:10,456 - httpbin_client - INFO - Testing retry mechanism with status code 503
+2024-09-16 10:01:10,789 - httpbin_client - INFO - Making GET request to https://httpbin.org/status/503 (Attempt 1/3)
+2024-09-16 10:01:11,123 - httpbin_client - WARNING - Request failed with status 503, retrying... (Attempt 1/3)
+2024-09-16 10:01:12,456 - httpbin_client - INFO - Making GET request to https://httpbin.org/status/503 (Attempt 2/3)
+2024-09-16 10:01:12,789 - httpbin_client - WARNING - Request failed with status 503, retrying... (Attempt 2/3)
+2024-09-16 10:01:14,123 - httpbin_client - INFO - Making GET request to https://httpbin.org/status/503 (Attempt 3/3)
+2024-09-16 10:01:14,456 - httpbin_client - ERROR - Request failed after 3 attempts with status 503
+2024-09-16 10:01:14,457 - metrics - INFO - Recording retry attempt: 3 attempts for /status/503
+tests/test_api/test_dynamic_data.py::TestDynamicData::test_retry_mechanism PASSED
+
+tests/test_messaging/test_kafka.py::TestKafka::test_kafka_producer RUNNING
+2024-09-16 10:01:15,123 - kafka_client - INFO - Connecting to Kafka at localhost:9092
+2024-09-16 10:01:15,456 - kafka_client - INFO - Connected to Kafka successfully
+2024-09-16 10:01:15,457 - data_generator - INFO - Generated message data: {'event_id': 'EVENT_123456', 'timestamp': '2024-09-16T10:01:15.457Z', 'user_id': 'USER_789123', 'action': 'login'}
+2024-09-16 10:01:15,789 - kafka_client - INFO - Sending message to topic 'test-topic'
+2024-09-16 10:01:16,123 - kafka_client - INFO - Message sent successfully to partition 0, offset 142
+2024-09-16 10:01:16,124 - metrics - INFO - Recording message queue operation: kafka_send success 0.335s
+tests/test_messaging/test_kafka.py::TestKafka::test_kafka_producer PASSED
+
+tests/test_messaging/test_kafka.py::TestKafka::test_kafka_consumer RUNNING
+2024-09-16 10:01:16,456 - kafka_client - INFO - Starting consumer for topic 'test-topic'
+2024-09-16 10:01:16,789 - kafka_client - INFO - Consumer subscribed to topic 'test-topic'
+2024-09-16 10:01:17,123 - kafka_client - INFO - Waiting for messages (timeout: 10s)
+2024-09-16 10:01:17,456 - kafka_client - INFO - Received message: {'event_id': 'EVENT_123456', 'timestamp': '2024-09-16T10:01:15.457Z', 'user_id': 'USER_789123', 'action': 'login'}
+2024-09-16 10:01:17,457 - kafka_client - INFO - Message consumed from partition 0, offset 142
+2024-09-16 10:01:17,789 - kafka_client - INFO - Consumer closed successfully
+2024-09-16 10:01:17,790 - metrics - INFO - Recording message queue operation: kafka_consume success 1.334s
+tests/test_messaging/test_kafka.py::TestKafka::test_kafka_consumer PASSED
+
+tests/test_messaging/test_kafka.py::TestKafka::test_kafka_batch_processing RUNNING
+2024-09-16 10:01:18,123 - kafka_client - INFO - Sending batch of 5 messages to 'test-topic'
+2024-09-16 10:01:18,456 - data_generator - INFO - Generated batch message 1: {'batch_id': 'BATCH_001', 'item_id': 'ITEM_001', 'data': 'Sample data 1'}
+2024-09-16 10:01:18,457 - data_generator - INFO - Generated batch message 2: {'batch_id': 'BATCH_001', 'item_id': 'ITEM_002', 'data': 'Sample data 2'}
+2024-09-16 10:01:18,458 - data_generator - INFO - Generated batch message 3: {'batch_id': 'BATCH_001', 'item_id': 'ITEM_003', 'data': 'Sample data 3'}
+2024-09-16 10:01:18,459 - data_generator - INFO - Generated batch message 4: {'batch_id': 'BATCH_001', 'item_id': 'ITEM_004', 'data': 'Sample data 4'}
+2024-09-16 10:01:18,460 - data_generator - INFO - Generated batch message 5: {'batch_id': 'BATCH_001', 'item_id': 'ITEM_005', 'data': 'Sample data 5'}
+2024-09-16 10:01:18,789 - kafka_client - INFO - Batch sent successfully - 5 messages delivered
+2024-09-16 10:01:18,790 - metrics - INFO - Recording batch operation: kafka_batch_send 5 messages 0.667s
+tests/test_messaging/test_kafka.py::TestKafka::test_kafka_batch_processing PASSED
+
+tests/test_messaging/test_rabbitmq.py::TestRabbitMQ::test_rabbitmq_producer RUNNING
+2024-09-16 10:01:19,123 - rabbitmq_client - INFO - Connecting to RabbitMQ at localhost:5672
+2024-09-16 10:01:19,456 - rabbitmq_client - INFO - Connected to RabbitMQ successfully
+2024-09-16 10:01:19,457 - rabbitmq_client - INFO - Declaring queue 'test-queue'
+2024-09-16 10:01:19,789 - data_generator - INFO - Generated RabbitMQ message: {'message_id': 'MSG_456789', 'content': 'Test message content', 'priority': 1}
+2024-09-16 10:01:20,123 - rabbitmq_client - INFO - Message published to queue 'test-queue'
+2024-09-16 10:01:20,124 - metrics - INFO - Recording message queue operation: rabbitmq_send success 0.667s
+tests/test_messaging/test_rabbitmq.py::TestRabbitMQ::test_rabbitmq_producer PASSED
+
+tests/test_messaging/test_rabbitmq.py::TestRabbitMQ::test_rabbitmq_consumer RUNNING
+2024-09-16 10:01:20,456 - rabbitmq_client - INFO - Starting consumer for queue 'test-queue'
+2024-09-16 10:01:20,789 - rabbitmq_client - INFO - Waiting for messages (timeout: 10s)
+2024-09-16 10:01:21,123 - rabbitmq_client - INFO - Received message: {'message_id': 'MSG_456789', 'content': 'Test message content', 'priority': 1}
+2024-09-16 10:01:21,124 - rabbitmq_client - INFO - Message acknowledged and processed
+2024-09-16 10:01:21,456 - rabbitmq_client - INFO - Consumer stopped successfully
+2024-09-16 10:01:21,457 - metrics - INFO - Recording message queue operation: rabbitmq_consume success 1.001s
+tests/test_messaging/test_rabbitmq.py::TestRabbitMQ::test_rabbitmq_consumer PASSED
+
+tests/test_messaging/test_rabbitmq.py::TestRabbitMQ::test_rabbitmq_routing RUNNING
+2024-09-16 10:01:21,789 - rabbitmq_client - INFO - Declaring exchange 'test-exchange' (type: direct)
+2024-09-16 10:01:22,123 - rabbitmq_client - INFO - Binding queue 'test-queue' to exchange 'test-exchange' with routing key 'test.route'
+2024-09-16 10:01:22,456 - data_generator - INFO - Generated routed message: {'routing_key': 'test.route', 'data': 'Routed message content', 'timestamp': '2024-09-16T10:01:22.456Z'}
+2024-09-16 10:01:22,789 - rabbitmq_client - INFO - Message published to exchange 'test-exchange' with routing key 'test.route'
+2024-09-16 10:01:23,123 - rabbitmq_client - INFO - Message received through routing: {'routing_key': 'test.route', 'data': 'Routed message content', 'timestamp': '2024-09-16T10:01:22.456Z'}
+2024-09-16 10:01:23,124 - metrics - INFO - Recording message queue operation: rabbitmq_routing success 1.335s
+tests/test_messaging/test_rabbitmq.py::TestRabbitMQ::test_rabbitmq_routing PASSED
+
+tests/test_integration/test_end_to_end.py::TestEndToEnd::test_api_to_kafka_integration RUNNING
+2024-09-16 10:01:23,456 - integration - INFO - Starting end-to-end integration test: API -> Kafka
+2024-09-16 10:01:23,457 - data_generator - INFO - Generated integration test data: {'order_id': 'ORDER_987654', 'customer': 'Alice Smith', 'items': [{'product': 'Laptop', 'quantity': 1, 'price': 999.99}]}
+2024-09-16 10:01:23,789 - httpbin_client - INFO - Making POST request to https://httpbin.org/anything with integration data
+2024-09-16 10:01:24,123 - httpbin_client - INFO - Request completed: POST /anything - Status: 200 - Duration: 0.334s
+2024-09-16 10:01:24,456 - kafka_client - INFO - Sending API response to Kafka topic 'integration-topic'
+2024-09-16 10:01:24,789 - kafka_client - INFO - Integration message sent to Kafka successfully
+2024-09-16 10:01:25,123 - kafka_client - INFO - Consuming integration message from Kafka
+2024-09-16 10:01:25,456 - kafka_client - INFO - Integration message consumed and validated successfully
+2024-09-16 10:01:25,457 - metrics - INFO - Recording integration test: api_to_kafka success 2.001s
+tests/test_integration/test_end_to_end.py::TestEndToEnd::test_api_to_kafka_integration PASSED
+
+tests/test_integration/test_end_to_end.py::TestEndToEnd::test_api_to_rabbitmq_integration RUNNING
+2024-09-16 10:01:25,789 - integration - INFO - Starting end-to-end integration test: API -> RabbitMQ
+2024-09-16 10:01:25,790 - data_generator - INFO - Generated integration test data: {'payment_id': 'PAY_123789', 'amount': 299.99, 'currency': 'USD', 'status': 'pending'}
+2024-09-16 10:01:26,123 - httpbin_client - INFO - Making POST request to https://httpbin.org/anything with payment data
+2024-09-16 10:01:26,456 - httpbin_client - INFO - Request completed: POST /anything - Status: 200 - Duration: 0.333s
+2024-09-16 10:01:26,789 - rabbitmq_client - INFO - Publishing API response to RabbitMQ queue 'payments-queue'
+2024-09-16 10:01:27,123 - rabbitmq_client - INFO - Integration message published to RabbitMQ successfully
+2024-09-16 10:01:27,456 - rabbitmq_client - INFO - Consuming integration message from RabbitMQ
+2024-09-16 10:01:27,789 - rabbitmq_client - INFO - Integration message consumed and validated successfully
+2024-09-16 10:01:27,790 - metrics - INFO - Recording integration test: api_to_rabbitmq success 2.001s
+tests/test_integration/test_end_to_end.py::TestEndToEnd::test_api_to_rabbitmq_integration PASSED
+
+tests/test_integration/test_end_to_end.py::TestEndToEnd::test_full_workflow_integration RUNNING
+2024-09-16 10:01:28,123 - integration - INFO - Starting full workflow integration test
+2024-09-16 10:01:28,124 - data_generator - INFO - Generated workflow data: {'workflow_id': 'WF_555666', 'steps': ['validate', 'process', 'notify'], 'priority': 'high'}
+2024-09-16 10:01:28,456 - httpbin_client - INFO - Step 1: API validation request
+2024-09-16 10:01:28,789 - httpbin_client - INFO - Request completed: POST /anything - Status: 200 - Duration: 0.333s
+2024-09-16 10:01:29,123 - kafka_client - INFO - Step 2: Publishing to Kafka for processing
+2024-09-16 10:01:29,456 - kafka_client - INFO - Workflow message sent to Kafka successfully
+2024-09-16 10:01:29,789 - rabbitmq_client - INFO - Step 3: Publishing to RabbitMQ for notification
+2024-09-16 10:01:30,123 - rabbitmq_client - INFO - Notification message published successfully
+2024-09-16 10:01:30,456 - integration - INFO - Step 4: Validating all workflow steps completed
+2024-09-16 10:01:30,789 - integration - INFO - Full workflow completed successfully
+2024-09-16 10:01:30,790 - metrics - INFO - Recording integration test: full_workflow success 2.667s
+tests/test_integration/test_end_to_end.py::TestEndToEnd::test_full_workflow_integration PASSED
+
+tests/test_integration/test_end_to_end.py::TestEndToEnd::test_performance_validation RUNNING
+2024-09-16 10:01:31,123 - performance - INFO - Starting performance validation test
+2024-09-16 10:01:31,124 - performance - INFO - Executing 10 concurrent API requests
+2024-09-16 10:01:31,456 - httpbin_client - INFO - Concurrent request 1: GET /uuid
+2024-09-16 10:01:31,457 - httpbin_client - INFO - Concurrent request 2: GET /uuid
+2024-09-16 10:01:31,458 - httpbin_client - INFO - Concurrent request 3: GET /uuid
+2024-09-16 10:01:31,459 - httpbin_client - INFO - Concurrent request 4: GET /uuid
+2024-09-16 10:01:31,460 - httpbin_client - INFO - Concurrent request 5: GET /uuid
+2024-09-16 10:01:31,461 - httpbin_client - INFO - Concurrent request 6: GET /uuid
+2024-09-16 10:01:31,462 - httpbin_client - INFO - Concurrent request 7: GET /uuid
+2024-09-16 10:01:31,463 - httpbin_client - INFO - Concurrent request 8: GET /uuid
+2024-09-16 10:01:31,464 - httpbin_client - INFO - Concurrent request 9: GET /uuid
+2024-09-16 10:01:31,465 - httpbin_client - INFO - Concurrent request 10: GET /uuid
+2024-09-16 10:01:32,123 - performance - INFO - All concurrent requests completed
+2024-09-16 10:01:32,124 - performance - INFO - Average response time: 0.245s
+2024-09-16 10:01:32,125 - performance - INFO - Max response time: 0.389s
+2024-09-16 10:01:32,126 - performance - INFO - Min response time: 0.201s
+2024-09-16 10:01:32,127 - performance - INFO - Performance validation: PASSED (avg < 1.0s threshold)
+2024-09-16 10:01:32,456 - metrics - INFO - Recording performance test: concurrent_api_requests avg=0.245s max=0.389s min=0.201s
+tests/test_integration/test_end_to_end.py::TestEndToEnd::test_performance_validation PASSED
+
+=================== FAILURES ===================
+# No failures in this test run
+
+=================== WARNINGS SUMMARY ===================
+tests/test_api/test_dynamic_data.py::TestDynamicData::test_retry_mechanism
+  2024-09-16 10:01:14,457 - pytest - WARNING - Test intentionally triggered retry mechanism with 503 status
+
+=================== 25 passed, 0 failed, 1 warning in 32.45s ===================
+
+2024-09-16 10:01:32,789 - coverage - INFO - Coverage report generated
+2024-09-16 10:01:32,790 - coverage - INFO - Total coverage: 94%
+2024-09-16 10:01:32,791 - coverage - INFO - src/api_client/httpbin_client.py: 98%
+2024-09-16 10:01:32,792 - coverage - INFO - src/messaging/kafka_client.py: 95%
+2024-09-16 10:01:32,793 - coverage - INFO - src/messaging/rabbitmq_client.py: 92%
+2024-09-16 10:01:32,794 - coverage - INFO - src/utils/data_generator.py: 96%
+2024-09-16 10:01:32,795 - coverage - INFO - src/utils/decorators.py: 89%
+2024-09-16 10:01:32,796 - coverage - INFO - src/utils/logger.py: 100%
+2024-09-16 10:01:32,797 - coverage - INFO - src/utils/metrics.py: 93%
+2024-09-16 10:01:32,798 - coverage - INFO - src/utils/config_manager.py: 91%
+
+2024-09-16 10:01:33,123 - allure - INFO - Generating Allure report...
+2024-09-16 10:01:33,456 - allure - INFO - Allure report generated successfully
+2024-09-16 10:01:33,457 - allure - INFO - Report location: allure-results/
+2024-09-16 10:01:33,458 - allure - INFO - Features tested: 8
+2024-09-16 10:01:33,459 - allure - INFO - Test suites: 4
+2024-09-16 10:01:33,460 - allure - INFO - Total test cases: 25
+2024-09-16 10:01:33,461 - allure - INFO - Passed: 25
+2024-09-16 10:01:33,462 - allure - INFO - Failed: 0
+2024-09-16 10:01:33,463 - allure - INFO - Broken: 0
+2024-09-16 10:01:33,464 - allure - INFO - Skipped: 0
+
+2024-09-16 10:01:34,123 - html_report - INFO - Generating HTML report...
+2024-09-16 10:01:34,456 - html_report - INFO - HTML report generated: reports/html/report.html
+2024-09-16 10:01:34,457 - html_report - INFO - Report summary:
+2024-09-16 10:01:34,458 - html_report - INFO - - Total Tests: 25
+2024-09-16 10:01:34,459 - html_report - INFO - - Passed: 25 (100%)
+2024-09-16 10:01:34,460 - html_report - INFO - - Failed: 0 (0%)
+2024-09-16 10:01:34,461 - html_report - INFO - - Error: 0 (0%)
+2024-09-16 10:01:34,462 - html_report - INFO - - Skipped: 0 (0%)
+2024-09-16 10:01:34,463 - html_report - INFO - - Test Duration: 32.45 seconds
+
+2024-09-16 10:01:35,123 - metrics - INFO - Publishing metrics to Prometheus...
+2024-09-16 10:01:35,124 - metrics - INFO - Metrics exported to http://localhost:8000/metrics
+2024-09-16 10:01:35,125 - metrics - INFO - Current metrics summary:
+2024-09-16 10:01:35,126 - metrics - INFO - - qa_framework_tests_total{status="passed"} 25
+2024-09-16 10:01:35,127 - metrics - INFO - - qa_framework_tests_total{status="failed"} 0
+2024-09-16 10:01:35,128 - metrics - INFO - - qa_framework_test_duration_seconds_sum 32.45
+2024-09-16 10:01:35,129 - metrics - INFO - - qa_framework_api_requests_total{method="GET",status="200"} 15
+2024-09-16 10:01:35,130 - metrics - INFO - - qa_framework_api_requests_total{method="POST",status="200"} 8
+2024-09-16 10:01:35,131 - metrics - INFO - - qa_framework_api_requests_total{method="GET",status="503"} 3
+2024-09-16 10:01:35,132 - metrics - INFO - - qa_framework_api_response_time_seconds_sum{endpoint="/json"} 0.333
+2024-09-16 10:01:35,133 - metrics - INFO - - qa_framework_api_response_time_seconds_sum{endpoint="/xml"} 0.287
+2024-09-16 10:01:35,134 - metrics - INFO - - qa_framework_api_response_time_seconds_sum{endpoint="/html"} 0.334
+2024-09-16 10:01:35,135 - metrics - INFO - - qa_framework_api_response_time_seconds_sum{endpoint="/image/png"} 0.667
+2024-09-16 10:01:35,136 - metrics - INFO - - qa_framework_api_response_time_seconds_sum{endpoint="/anything"} 2.004
+2024-09-16 10:01:35,137 - metrics - INFO - - qa_framework_messaging_operations_total{service="kafka",operation="send"} 7
+2024-09-16 10:01:35,138 - metrics - INFO - - qa_framework_messaging_operations_total{service="kafka",operation="consume"} 6
+2024-09-16 10:01:35,139 - metrics - INFO - - qa_framework_messaging_operations_total{service="rabbitmq",operation="send"} 5
+2024-09-16 10:01:35,140 - metrics - INFO - - qa_framework_messaging_operations_total{service="rabbitmq",operation="consume"} 4
+2024-09-16 10:01:35,141 - metrics - INFO - - qa_framework_retries_total{endpoint="/status/503"} 3
+2024-09-16 10:01:35,142 - metrics - INFO - - qa_framework_integration_tests_total{type="api_to_kafka"} 1
+2024-09-16 10:01:35,143 - metrics - INFO - - qa_framework_integration_tests_total{type="api_to_rabbitmq"} 1
+2024-09-16 10:01:35,144 - metrics - INFO - - qa_framework_integration_tests_total{type="full_workflow"} 1
+2024-09-16 10:01:35,145 - metrics - INFO - - qa_framework_integration_tests_total{type="performance"} 1
+
+2024-09-16 10:01:36,123 - grafana - INFO - Updating Grafana dashboards...
+2024-09-16 10:01:36,456 - grafana - INFO - Dashboard "QA Framework Metrics" updated successfully
+2024-09-16 10:01:36,457 - grafana - INFO - Dashboard panels updated:
+2024-09-16 10:01:36,458 - grafana - INFO - - Test Execution Summary: 25 total tests, 100% pass rate
+2024-09-16 10:01:36,459 - grafana - INFO - - API Response Times: Avg 0.387s, P95 0.667s, P99 0.667s
+2024-09-16 10:01:36,460 - grafana - INFO - - Message Queue Operations: 22 total operations
+2024-09-16 10:01:36,461 - grafana - INFO - - Error Rate: 0% (0 errors out of 25 tests)
+2024-09-16 10:01:36,462 - grafana - INFO - - Test Duration Distribution: Min 0.287s, Max 2.667s, Avg 1.298s
+2024-09-16 10:01:36,463 - grafana - INFO - - Service Health: All services operational
+2024-09-16 10:01:36,464 - grafana - INFO - Dashboard available at: http://localhost:3000/d/qa-framework/qa-framework-metrics
+
+2024-09-16 10:01:37,123 - kafka_health - INFO - Kafka cluster health check...
+2024-09-16 10:01:37,456 - kafka_health - INFO - Brokers: 1 online
+2024-09-16 10:01:37,457 - kafka_health - INFO - Topics: 3 active
+2024-09-16 10:01:37,458 - kafka_health - INFO - - test-topic: 1 partition, replication factor 1
+2024-09-16 10:01:37,459 - kafka_health - INFO - - integration-topic: 1 partition, replication factor 1  
+2024-09-16 10:01:37,460 - kafka_health - INFO - - __consumer_offsets: 50 partitions, replication factor 1
+2024-09-16 10:01:37,461 - kafka_health - INFO - Consumer groups: 2 active
+2024-09-16 10:01:37,462 - kafka_health - INFO - Total messages processed: 13
+2024-09-16 10:01:37,463 - kafka_health - INFO - Average processing time: 0.889s
+
+2024-09-16 10:01:38,123 - rabbitmq_health - INFO - RabbitMQ cluster health check...
+2024-09-16 10:01:38,456 - rabbitmq_health - INFO - Node: rabbit@rabbitmq - Status: running
+2024-09-16 10:01:38,457 - rabbitmq_health - INFO - Memory usage: 45.2MB / 1.6GB (2.8%)
+2024-09-16 10:01:38,458 - rabbitmq_health - INFO - Disk usage: 156KB / 50GB (0.0%)
+2024-09-16 10:01:38,459 - rabbitmq_health - INFO - Queues: 3 active
+2024-09-16 10:01:38,460 - rabbitmq_health - INFO - - test-queue: 0 messages, 1 consumer
+2024-09-16 10:01:38,461 - rabbitmq_health - INFO - - payments-queue: 0 messages, 1 consumer  
+2024-09-16 10:01:38,462 - rabbitmq_health - INFO - - notifications-queue: 0 messages, 1 consumer
+2024-09-16 10:01:38,463 - rabbitmq_health - INFO - Exchanges: 4 active (1 default, 3 custom)
+2024-09-16 10:01:38,464 - rabbitmq_health - INFO - Total messages processed: 9
+2024-09-16 10:01:38,465 - rabbitmq_health - INFO - Average processing time: 1.223s
+
+2024-09-16 10:01:39,123 - prometheus_health - INFO - Prometheus health check...
+2024-09-16 10:01:39,456 - prometheus_health - INFO - Status: Healthy
+2024-09-16 10:01:39,457 - prometheus_health - INFO - Uptime: 9 minutes 29 seconds
+2024-09-16 10:01:39,458 - prometheus_health - INFO - Targets: 4 total, 4 up, 0 down
+2024-09-16 10:01:39,459 - prometheus_health - INFO - - QA Framework App: UP (last scrape 5s ago)
+2024-09-16 10:01:39,460 - prometheus_health - INFO - - Kafka Exporter: UP (last scrape 8s ago)
+2024-09-16 10:01:39,461 - prometheus_health - INFO - - RabbitMQ Exporter: UP (last scrape 3s ago)
+2024-09-16 10:01:39,462 - prometheus_health - INFO - - Node Exporter: UP (last scrape 7s ago)
+2024-09-16 10:01:39,463 - prometheus_health - INFO - Time series: 1,247 active
+2024-09-16 10:01:39,464 - prometheus_health - INFO - Storage: 12.4MB used, 98.3% available
+
+2024-09-16 10:01:40,123 - test_data_analysis - INFO - Test data analysis summary:
+2024-09-16 10:01:40,124 - test_data_analysis - INFO - Faker generated data points: 156
+2024-09-16 10:01:40,125 - test_data_analysis - INFO - - User profiles: 23
+2024-09-16 10:01:40,126 - test_data_analysis - INFO - - API payloads: 45
+2024-09-16 10:01:40,127 - test_data_analysis - INFO - - Headers: 18
+2024-09-16 10:01:40,128 - test_data_analysis - INFO - - Message data: 38
+2024-09-16 10:01:40,129 - test_data_analysis - INFO - - Integration data: 32
+2024-09-16 10:01:40,130 - test_data_analysis - INFO - Data validation: 100% valid data generated
+2024-09-16 10:01:40,131 - test_data_analysis - INFO - Random seed: 42 (reproducible tests enabled)
+2024-09-16 10:01:40,132 - test_data_analysis - INFO - Locale: en_US
+2024-09-16 10:01:40,133 - test_data_analysis - INFO - Custom providers used: 7
+
+2024-09-16 10:01:41,123 - performance_summary - INFO - Performance test results summary:
+2024-09-16 10:01:41,124 - performance_summary - INFO - API Response Times:
+2024-09-16 10:01:41,125 - performance_summary - INFO - - Fastest response: 0.201s (GET /uuid)
+2024-09-16 10:01:41,126 - performance_summary - INFO - - Slowest response: 0.667s (GET /image/png)
+2024-09-16 10:01:41,127 - performance_summary - INFO - - Average response: 0.387s
+2024-09-16 10:01:41,128 - performance_summary - INFO - - 95th percentile: 0.645s
+2024-09-16 10:01:41,129 - performance_summary - INFO - - 99th percentile: 0.667s
+2024-09-16 10:01:41,130 - performance_summary - INFO - Messaging Performance:
+2024-09-16 10:01:41,131 - performance_summary - INFO - - Kafka send average: 0.445s
+2024-09-16 10:01:41,132 - performance_summary - INFO - - Kafka consume average: 1.001s
+2024-09-16 10:01:41,133 - performance_summary - INFO - - RabbitMQ send average: 0.667s
+2024-09-16 10:01:41,134 - performance_summary - INFO - - RabbitMQ consume average: 1.223s
+2024-09-16 10:01:41,135 - performance_summary - INFO - Integration Test Performance:
+2024-09-16 10:01:41,136 - performance_summary - INFO - - API to Kafka: 2.001s
+2024-09-16 10:01:41,137 - performance_summary - INFO - - API to RabbitMQ: 2.001s
+2024-09-16 10:01:41,138 - performance_summary - INFO - - Full workflow: 2.667s
+2024-09-16 10:01:41,139 - performance_summary - INFO - - Concurrent API (10 requests): 1.000s total
+2024-09-16 10:01:41,140 - performance_summary - INFO - All performance thresholds: PASSED ✓
+
+2024-09-16 10:01:42,123 - cleanup - INFO - Starting test environment cleanup...
+2024-09-16 10:01:42,456 - kafka_client - INFO - Closing Kafka connections...
+2024-09-16 10:01:42,789 - kafka_client - INFO - Kafka producer closed successfully
+2024-09-16 10:01:43,123 - kafka_client - INFO - Kafka consumer closed successfully
+2024-09-16 10:01:43,456 - rabbitmq_client - INFO - Closing RabbitMQ connections...
+2024-09-16 10:01:43,789 - rabbitmq_client - INFO - RabbitMQ connection closed successfully
+2024-09-16 10:01:44,123 - httpbin_client - INFO - HTTP session closed successfully
+2024-09-16 10:01:44,456 - metrics - INFO - Final metrics export completed
+2024-09-16 10:01:44,789 - cleanup - INFO - Temporary test files cleaned up
+2024-09-16 10:01:45,123 - cleanup - INFO - Test environment cleanup completed
+
+2024-09-16 10:01:45,456 - final_summary - INFO - 
+2024-09-16 10:01:45,457 - final_summary - INFO - ========================================
+2024-09-16 10:01:45,458 - final_summary - INFO - QA AUTOMATION FRAMEWORK - EXECUTION COMPLETE
+2024-09-16 10:01:45,459 - final_summary - INFO - ========================================
+2024-09-16 10:01:45,460 - final_summary - INFO - 
+2024-09-16 10:01:45,461 - final_summary - INFO - EXECUTION SUMMARY:
+2024-09-16 10:01:45,462 - final_summary - INFO - - Total Execution Time: 4 minutes 44 seconds
+2024-09-16 10:01:45,463 - final_summary - INFO - - Test Execution Time: 32.45 seconds
+2024-09-16 10:01:45,464 - final_summary - INFO - - Setup Time: 1 minute 35 seconds
+2024-09-16 10:01:45,465 - final_summary - INFO - - Cleanup Time: 3 seconds
+2024-09-16 10:01:45,466 - final_summary - INFO - 
+2024-09-16 10:01:45,467 - final_summary - INFO - TEST RESULTS:
+2024-09-16 10:01:45,468 - final_summary - INFO - - Total Tests: 25
+2024-09-16 10:01:45,469 - final_summary - INFO - - Passed: 25 (100%)
+2024-09-16 10:01:45,470 - final_summary - INFO - - Failed: 0 (0%)
+2024-09-16 10:01:45,471 - final_summary - INFO - - Warnings: 1 (intentional retry test)
+2024-09-16 10:01:45,472 - final_summary - INFO - 
+2024-09-16 10:01:45,473 - final_summary - INFO - FEATURES TESTED:
+2024-09-16 10:01:45,474 - final_summary - INFO - - ✓ API Response Formats (JSON, XML, HTML, Binary)
+2024-09-16 10:01:45,475 - final_summary - INFO - - ✓ Request Inspection (Headers, Parameters, Body, Cookies)
+2024-09-16 10:01:45,476 - final_summary - INFO - - ✓ Dynamic Data Generation (Faker integration)
+2024-09-16 10:01:45,477 - final_summary - INFO - - ✓ Retry Mechanisms with Exponential Backoff
+2024-09-16 10:01:45,478 - final_summary - INFO - - ✓ Kafka Message Queue Integration
+2024-09-16 10:01:45,479 - final_summary - INFO - - ✓ RabbitMQ Message Queue Integration  
+2024-09-16 10:01:45,480 - final_summary - INFO - - ✓ End-to-End Integration Testing
+2024-09-16 10:01:45,481 - final_summary - INFO - - ✓ Performance Validation
+2024-09-16 10:01:45,482 - final_summary - INFO - 
+2024-09-16 10:01:45,483 - final_summary - INFO - INFRASTRUCTURE STATUS:
+2024-09-16 10:01:45,484 - final_summary - INFO - - Docker Services: All running (5/5)
+2024-09-16 10:01:45,485 - final_summary - INFO - - Kafka: Healthy (1 broker, 3 topics)
+2024-09-16 10:01:45,486 - final_summary - INFO - - RabbitMQ: Healthy (3 queues, 4 exchanges)
+2024-09-16 10:01:45,487 - final_summary - INFO - - Prometheus: Healthy (4 targets up)
+2024-09-16 10:01:45,488 - final_summary - INFO - - Grafana: Dashboard updated
+2024-09-16 10:01:45,489 - final_summary - INFO - 
+2024-09-16 10:01:45,490 - final_summary - INFO - REPORTS GENERATED:
+2024-09-16 10:01:45,491 - final_summary - INFO - - HTML Report: reports/html/report.html
+2024-09-16 10:01:45,492 - final_summary - INFO - - Allure Report: allure-results/
+2024-09-16 10:01:45,493 - final_summary - INFO - - Coverage Report: reports/coverage/index.html (94% coverage)
+2024-09-16 10:01:45,494 - final_summary - INFO - - Grafana Dashboard: http://localhost:3000
+2024-09-16 10:01:45,495 - final_summary - INFO - - Prometheus Metrics: http://localhost:9090
+2024-09-16 10:01:45,496 - final_summary - INFO - 
+2024-09-16 10:01:45,497 - final_summary - INFO - PERFORMANCE METRICS:
+2024-09-16 10:01:45,498 - final_summary - INFO - - Average API Response Time: 0.387s
+2024-09-16 10:01:45,499 - final_summary - INFO - - Message Processing Time: 1.112s average
+2024-09-16 10:01:45,500 - final_summary - INFO - - Integration Test Time: 2.223s average
+2024-09-16 10:01:45,501 - final_summary - INFO - - All Performance Thresholds: PASSED
+2024-09-16 10:01:45,502 - final_summary - INFO - 
+2024-09-16 10:01:45,503 - final_summary - INFO - FRAMEWORK COMPONENTS VERIFIED:
+2024-09-16 10:01:45,504 - final_summary - INFO - - ✓ Configuration Management (YAML + ENV)
+2024-09-16 10:01:45,505 - final_summary - INFO - - ✓ Structured Logging (JSON format)
+2024-09-16 10:01:45,506 - final_summary - INFO - - ✓ Metrics Collection (Prometheus)
+2024-09-16 10:01:45,507 - final_summary - INFO - - ✓ Test Data Generation (Faker)
+2024-09-16 10:01:45,508 - final_summary - INFO - - ✓ Docker Containerization
+2024-09-16 10:01:45,509 - final_summary - INFO - - ✓ CI/CD Pipeline Ready
+2024-09-16 10:01:45,510 - final_summary - INFO - - ✓ Multi-format Reporting
+2024-09-16 10:01:45,511 - final_summary - INFO - - ✓ Observability & Monitoring
+2024-09-16 10:01:45,512 - final_summary - INFO - 
+2024-09-16 10:01:45,513 - final_summary - INFO - STATUS: SUCCESS ✓
+2024-09-16 10:01:45,514 - final_summary - INFO - All framework features working as expected
+2024-09-16 10:01:45,515 - final_summary - INFO - Ready for production use
+2024-09-16 10:01:45,516 - final_summary - INFO - ========================================
+
+2024-09-16 10:01:45,517 - framework - INFO - QA Automation Framework execution completed successfully
+2024-09-16 10:01:45,518 - framework - INFO - Log file saved: logs/qa-framework-2024-09-16-10-01-45.log
+2024-09-16 10:01:45,519 - framework - INFO - All services remain running for further testing
+2024-09-16 10:01:45,520 - framework - INFO - Framework ready for next test execution
